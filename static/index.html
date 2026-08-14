@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pulse — Emotion Reader</title>
+<meta name="description" content="Type a sentence and watch a neural net read the feeling inside it." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body data-emotion="idle">
+
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="drift d1"></span>
+    <span class="drift d2"></span>
+    <span class="drift d3"></span>
+  </div>
+
+  <main class="stage">
+
+    <header class="topline">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Pulse</span>
+      </div>
+      <div class="status" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">connecting</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Bidirectional&nbsp;GRU&nbsp;· text&nbsp;emotion&nbsp;model</p>
+      <h1>Say something.<br /><span class="hero-accent">Watch it feel it.</span></h1>
+      <p class="sub">Pulse runs your sentence through a recurrent network trained to hear five feelings underneath the words — sadness, joy, love, anger, happiness. No sentence is stored.</p>
+    </section>
+
+    <section class="console" aria-label="Emotion analyzer">
+
+      <div class="orb-dock">
+        <div class="orb-halo" id="orbHalo" aria-hidden="true"></div>
+        <div class="orb" id="orb" aria-hidden="true">
+          <div class="orb-core"></div>
+        </div>
+        <p class="orb-caption" id="orbCaption">idle</p>
+      </div>
+
+      <div class="panel">
+        <form id="analyzeForm" class="input-row" autocomplete="off">
+          <label for="textInput" class="visually-hidden">Sentence to analyze</label>
+          <textarea
+            id="textInput"
+            name="text"
+            maxlength="2000"
+            rows="3"
+            placeholder="e.g. I can't stop smiling, today felt like it was made for me."
+            required
+          ></textarea>
+          <div class="input-foot">
+            <span class="counter"><span id="charCount">0</span>/2000</span>
+            <button type="submit" class="analyze-btn" id="analyzeBtn">
+              <span class="btn-label">Read the feeling</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <div class="result" id="resultBlock" hidden>
+          <div class="result-head">
+            <span class="result-emoji" id="resultEmoji">🙂</span>
+            <div>
+              <p class="result-label" id="resultLabel">—</p>
+              <p class="result-confidence"><span id="confidenceValue">0</span>% confident</p>
+            </div>
+          </div>
+
+          <ul class="spectrum" id="spectrumList"></ul>
+        </div>
+
+        <p class="error" id="errorBlock" hidden></p>
+      </div>
+
+    </section>
+
+    <footer class="foot">
+      <p>Every bar is a probability, not a verdict — the model's best guess from patterns in text it has seen before.</p>
+    </footer>
+
+  </main>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
